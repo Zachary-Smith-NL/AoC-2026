@@ -1,5 +1,6 @@
 use std::collections::HashMap;
-use std::fs::read_to_string;
+
+use crate::utils::read_multiline_input;
 
 enum Significance {
     MostCommon,
@@ -43,13 +44,9 @@ fn part_two(ids: &Vec<u32>) -> String {
 }
 
 pub fn solve() {
-    let mut ids: Vec<u32> = Vec::new();
-    for line in read_to_string("./src/day01/input.txt").unwrap().lines() {
-        ids.push(line.parse().unwrap())
-    }
-
-    let part_one_result = part_one(&ids);
-    let part_two_result = part_two(&ids);
+    let ids: Vec<u32> = read_multiline_input("./src/day01/input.txt").iter().map(|line: &String| line.parse().unwrap()).collect();
+    let part_one_result: String = part_one(&ids);
+    let part_two_result: String = part_two(&ids);
 
     println!("Part 1:\t{part_one_result}\nPart 2:\t{part_two_result}");
 }

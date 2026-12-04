@@ -1,5 +1,7 @@
 use std::fs::read_to_string;
 
+use crate::utils::read_multiline_input;
+
 // I think the strategy here is to check left, down, and diagonal for each coordinate.
 // If there exists a tree at equal distance [cX+X, cY], and [cX, c+Y], AND a tree at [cX+X,cY+Y] then
 // we have a square
@@ -145,11 +147,7 @@ fn count_rotated_squares(grid: &Vec<Vec<char>>) -> usize {
 }
 
 pub fn solve() {
-    let mut raw_input: Vec<String> = Vec::new();
-    for line in read_to_string("./src/day03/input.txt").unwrap().lines() {
-        raw_input.push(line.to_string());
-    }
-
+    let raw_input: Vec<String> = read_multiline_input("./src/day03/input.txt");
     let input_grid: Vec<Vec<char>> = convert_input_to_2d_vector(raw_input);
     let part_one_result: usize = count_squares(&input_grid);
     println!("Part 1:\t{part_one_result}");
